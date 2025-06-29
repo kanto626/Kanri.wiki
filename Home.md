@@ -489,6 +489,7 @@ Kanri/
 | 4  | `rooms`            | 場所情報           | 1        |
 | 5  | `placements`       | 配置場所と数量の情報     | 1        |
 | 6  | `department_rooms` | ラインごとの資材場所情報   | 1        |
+| 7  | `requests`| 資材申請情報   | 1        |
 
 ### テーブル定義：admins
 | カラム名         | 型             | オプション   | 内容              |
@@ -532,14 +533,12 @@ Kanri/
 | `room_id`       | `CHAR(4)` |       | 場所ID    |
 
 ### テーブル定義：requests
-
-| カラム名            | 型             | オプション                      | 内容                                   |
-| --------------- | ------------- | -------------------------- | ------------------------------------ |
-| `id`            | `INT`         | プライマリキー / AUTO\_INCREMENT  | 申請ID（自動採番）                           |
-| `team_id`       | `CHAR(4)`     | NOT NULL / 外部キー            | 申請したチームのID（`teams.id`と紐づく）           |
-| `title`         | `VARCHAR(30)` | NOT NULL                   | 申請タイトル                               |
-| `content`       | `TEXT`        | NOT NULL                   | 申請内容                                 |
-| `status`        | `VARCHAR(10)` | DEFAULT 'PENDING'          | 申請の状態（PENDING / APPROVED / REJECTED） |
-| `response_note` | `TEXT`        | NULL 可                     | 管理者からの返信コメント                         |
-| `requested_at`  | `DATETIME`    | DEFAULT CURRENT\_TIMESTAMP | 申請日時                                 |
-
+| カラム名         | 型             | オプション                | 内容                          |
+|------------------|----------------|---------------------------|-------------------------------|
+| `id`             | `INT`          | 主キー、自動連番           | リクエストID（申請ID）        |
+| `team_id`        | `CHAR(6)`      | 外部キー、必須             | チームID（`teams.id` を参照） |
+| `title`          | `VARCHAR(30)`  | 必須                      | 申請タイトル（件名）          |
+| `content`        | `TEXT`         | 必須                      | 申請内容の本文                |
+| `status`         | `ENUM(...)`    | デフォルト: `'PENDING'`   | 対応状態（未承認／承認／却下）|
+| `response_note`  | `TEXT`         |                           | 管理者からの対応コメント      |
+| `requested_at`   | `DATETIME`     | デフォルト: `CURRENT_TIMESTAMP` | 申請日時（登録時に自動設定）  |
