@@ -539,6 +539,6 @@ Kanri/
 | `team_id`        | `CHAR(6)`      | 外部キー、必須             | チームID（`teams.id` を参照） |
 | `title`          | `VARCHAR(30)`  | 必須                      | 申請タイトル（件名）          |
 | `content`        | `TEXT`         | 必須                      | 申請内容の本文                |
-| `status`         | `ENUM(...)`    | デフォルト: `'PENDING'`   | 対応状態（未承認／承認／却下）|
+| `status`         | `VARCHAR(10)`    | デフォルト: `'PENDING'`   | 対応状態（未承認／承認／却下）|
 | `response_note`  | `TEXT`         |                           | 管理者からの対応コメント      |
 | `requested_at`   | `DATETIME`     | デフォルト: `CURRENT_TIMESTAMP` | 申請日時（登録時に自動設定）  |
